@@ -149,6 +149,17 @@ footer{background:var(--t);color:#fff;border-radius:22px;padding:22px;margin-top
 .ph img{z-index:0}.ai>img{z-index:1}.ai b{z-index:2}
 .garm .art{position:relative;padding:0;overflow:hidden;aspect-ratio:4/5;border-radius:999px 999px 14px 14px}.garm.s6 .art{aspect-ratio:5/4;border-radius:220px 220px 14px 14px}
 .garm .art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:scale .8s var(--e)}.garm:hover .art img{scale:1.08}
+/* theme fix: no fixed black left */
+:root{--ink:color-mix(in srgb,var(--t) 55%,#000);--mut:color-mix(in srgb,var(--t) 30%,#666)}
+body{background:radial-gradient(60% 55% at 78% -5%,var(--mint2),transparent 70%),var(--bg) fixed}
+#blob,.social a:hover,.thumb,.meter i{background:var(--bg2,var(--t))}
+.pills a.on,.frame .btn,.cta,.ai b,.sw #auto[aria-pressed=true]{color:var(--ink)}
+.cta i{background:var(--t)}.brand i{background:var(--t)}
+.nav a:hover,.find,.social a,.ic,.stat .ic,.meter{background-color:color-mix(in srgb,var(--t) 9%,transparent)}
+.social a:hover{background-color:var(--t)}
+.mint p,.mint small,.tag,.track span,.crumb b{color:var(--ink)}
+:focus-visible{outline-color:var(--t)}.find:focus-within{box-shadow:0 0 0 2px var(--t)}
+.gal{columns:3 240px;column-gap:12px;margin-top:12px}.gal a{display:block;margin-bottom:12px;border-radius:14px;overflow:hidden;background:var(--mint2)}.gal img{display:block;width:100%;height:auto}
 </style></head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -206,7 +217,7 @@ const film=(k,title,text,cls="s12")=>`<figure class="c ${cls} film"><video muted
 const PAGES={
 home:["Where craft meets export-ready garments","Shirts, pants, jackets, T-shirts and fleece, made in Karnaphuli EPZ, Chattogram, for international brands.",()=>
  `<div class="grid" id="stats">${statRow("unit")}</div>`+g(film("sew","Cut, sewn and finished","Apparel made in Karnaphuli EPZ, Chattogram, for export."))+g(marquee())+g(
- `<div class="c s8"><h3>A workforce built on growth</h3><p>Women in supervisory roles across the Indian Designs group</p><div class="meter"><i style="--w:50%"></i><i style="--w:50%;--bg2:var(--mint)"></i></div><div class="key"><span style="--k:#121513">Women supervisors 50%</span><span style="--k:#a5e6c4">Other supervisors 50%</span></div><div class="acts"><a class="btn lt" href="#welfare">Welfare programmes →</a></div></div>
+ `<div class="c s8"><h3>A workforce built on growth</h3><p>Women in supervisory roles across the Indian Designs group</p><div class="meter"><i style="--w:50%"></i><i style="--w:50%;--bg2:var(--mint)"></i></div><div class="key"><span style="--k:var(--t)">Women supervisors 50%</span><span style="--k:#a5e6c4">Other supervisors 50%</span></div><div class="acts"><a class="btn lt" href="#welfare">Welfare programmes →</a></div></div>
  <div class="c dark"><h3>Factory safety</h3><p>BD Designs is listed by the International Accord. The group describes it as one of the few 100% Accord units.</p><div class="acts"><a class="btn lt" href="#compliance">Compliance →</a></div></div>`)+
  g(`<div class="c s6"><h3>What we make</h3>${rows(PRODUCTS.slice(0,4).map(p=>[p[0],p[1]]))}<div class="acts"><a class="btn" href="#products">View products</a></div></div><div class="c s6"><h3>From sample to shipment</h3>${rows([["Development","Samples and buyer approval"],["Cutting","Cut to approved patterns"],["Sewing","Line production"],["Finishing and packing","Pressing, inspection, export cartons"]])}<div class="acts"><a class="btn lt" href="#manufacturing">Our process</a></div></div>`)],
 
@@ -264,6 +275,9 @@ contact:["Contact Us","Reach our commercial team.",()=>
  g(`<div class="c s6"><h3>Factory and office</h3>${facts([["Address","Plot 48-49, Sector 3, Karnaphuli EPZ, North Patenga, Chattogram 4204, Bangladesh"],["Telephone",`<a href="tel:+880312502451">+880 31 2502451-54</a>`],["Email",`<a class="u" href="mailto:${MAIL}">${MAIL}</a>`]])}<div class="acts"><a class="btn" target="_blank" rel="noopener" href="${MAP}">${ic("pin")} Location</a><a class="btn lt" target="_blank" rel="noopener" href="${FB}">${ic("fb")} Facebook</a><a class="btn lt" target="_blank" rel="noopener" href="${LI}">${ic("in")} LinkedIn</a></div></div>
  <div class="c s6"><h3>Send an enquiry</h3><form id="f"><label>Name<input name="n" required autocomplete="name"></label><label>Email<input type="email" name="e" required autocomplete="email"></label><label>Message<textarea name="m" rows="4" required></textarea></label><button class="btn">Open in email app</button></form></div>`)]};
 
+const GAL="1578353022142-09264fd64295 1536867520774-5b4f2628a69b 1606501126768-b78d4569d3f9 1560796952-f1c9b838544c 1542044801-30d3e45ae49a 1641320197434-6ae0ca235048 1466027397211-20d0f2449a3f 1497997092403-f091fcf5b6c4 1561822713-da02f57225b2 1457972657980-4c9fddebec8d 1569728808392-4c637feee42b 1630930678172-63343537a00a 1502217625004-89c03571bcca 1626274890657-e28d5b65b04b 1627395831267-26f625eab7b0 1584184924103-e310d9dc82fc 1786276479250-e5840e89742e 1787046426124-6f071dade5a6 1718184021018-d2158af6b321 1633655442356-ab2dbc69c772 1771440047710-0cecac3c9df2 1771587775441-2780e225faa6 1633655442432-620aa55d7ac1 1708234114270-16a791390e8d 1628565931779-4f4f0b4f578a 1625479142928-c2f2914318f2 1766169776661-3144133e3182 1528458909336-e7a0adfed0a5 1615799998603-7c6270a45196 1528459105426-b9548367069b 1606259458027-54d2a728b6ab 1764437835706-ba9d63250bd2 1686806374120-e7ae3f19801d 1764437835866-73c7d0961c46 1594734415578-00fc9540929b 1732869415090-179de017b6d6 1695131023163-1e04e1345a91 1534639077088-d702bcf685e7 1675784332655-675d1a1ddcf6 1787919897734-dd424642885c".split(" ");
+NAV[1][1].push(["gallery","Gallery","grid"]);
+PAGES.gallery=["Gallery","40 free stock photos of sewing, tailoring and fabric. Tap one to open it in high resolution.",()=>`<div class="gal">${GAL.map((id,i)=>`<a class="lift" href="https://images.unsplash.com/photo-${id}?fm=jpg&q=85&w=3840&fit=max" target="_blank" rel="noopener">${pic(id,"Stock photo "+(i+1),"(max-width:700px) 100vw, 30vw").replace("<img",'<img loading="lazy"')}</a>`).join("")}</div>`];
 $("#nav").insertAdjacentHTML("beforeend",NAV.map(([h,l])=>`<div class="grp">${h}</div>`+l.map(([k,t,i])=>`<a href="#${k}">${ic(i)}${t}</a>`).join("")).join(""));
 $("#social").innerHTML=[[FB,"fb","Facebook"],[LI,"in","LinkedIn"],[MAP,"pin","Location on Google Maps"]].map(([u,i,l])=>`<a href="${u}" target="_blank" rel="noopener" aria-label="${l}" title="${l}">${ic(i)}</a>`).join("");
 $("#yr").textContent=new Date().getFullYear();
