@@ -160,11 +160,14 @@ body{background:radial-gradient(60% 55% at 78% -5%,var(--mint2),transparent 70%)
 .mint p,.mint small,.tag,.track span,.crumb b{color:var(--ink)}
 :focus-visible{outline-color:var(--t)}.find:focus-within{box-shadow:0 0 0 2px var(--t)}
 .gal{columns:3 240px;column-gap:12px;margin-top:12px}.gal a{display:block;margin-bottom:12px;border-radius:14px;overflow:hidden;background:var(--mint2)}.gal img{display:block;width:100%;height:auto}
+.page{scroll-margin-top:16px}.page+.page{margin-top:56px}
+#fab{position:fixed;right:16px;bottom:16px;z-index:33}#fab[hidden]{display:none}
+.logo,.brand{white-space:normal;line-height:1.25}@media(max-width:600px){.logo{font-size:.82rem}}
 </style></head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <aside class="side" id="side">
- <a class="brand" href="#home"><i>BD</i>BD Designs</a>
+ <a class="brand" href="#home"><i>BD</i>BD Designs Private Limited</a>
  <label class="find"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" placeholder="Search pages" aria-label="Search pages"></label>
  <nav class="nav" id="nav" aria-label="Main"><span id="blob"></span></nav>
  <div class="social" id="social"></div>
@@ -172,7 +175,7 @@ body{background:radial-gradient(60% 55% at 78% -5%,var(--mint2),transparent 70%)
 <div id="dim"></div>
 <div class="shell">
  <div class="frame" id="frame">
-  <header class="bar"><a class="logo" href="#home"><i></i>BD Designs</a><nav class="pills" id="pills" aria-label="Quick links"><span id="pb"></span></nav><div class="right"><button id="menu" aria-label="All pages" aria-expanded="false" aria-controls="side"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Menu</span></button><a class="btn" href="#contact">Contact</a></div></header>
+  <header class="bar"><a class="logo" href="#home"><i></i>BD Designs Private Limited</a><nav class="pills" id="pills" aria-label="Quick links"><span id="pb"></span></nav><div class="right"><button id="menu" aria-label="All pages" aria-expanded="false" aria-controls="side"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Menu</span></button><a class="btn" href="#contact">Contact</a></div></header>
   <div class="hero" id="hero"></div>
   <div class="arches" id="arches" aria-label="Choose a garment to change the colour theme"></div>
   
@@ -190,7 +193,7 @@ const NAV=[["Company",[["home","Overview","grid"],["about","About Us","info"],["
 const card=(t,d,cls="",tag="")=>`<article class="c lift ${cls}">${tag?`<span class="tag">${tag}</span>`:""}<h3>${t}</h3><p>${d}</p></article>`;
 const g=h=>`<div class="grid">${h}</div>`;
 const cards=(a,cls,tag)=>g(a.map(x=>card(x[0],x[1],cls,tag)).join(""));
-const rows=a=>`<ul class="rows">${a.map((x,i)=>`<li><span class="n">${i+1}</span><div><b>${x[0]}</b><small>${x[1]}</small></div></li>`).join("")}</ul>`;
+const rows=a=>`<ul class="rows">${a.map((x,i)=>`<li><div><b>${x[0]}</b><small>${x[1]}</small></div></li>`).join("")}</ul>`;
 const facts=a=>`<ul class="rows">${a.map(x=>`<li><div><small>${x[0]}</small><b>${x[1]}</b></div></li>`).join("")}</ul>`;
 const stat=(icon,label,val,note,cls="",raw)=>`<div class="c s3 stat lift ${cls}"><span class="ic">${ic(icon)}</span>${label}<b ${raw?"":`data-n="${val}"`}>${raw?val:val.toLocaleString("en-US")}</b><small>${note}</small></div>`;
 const tabs=(a)=>`<div class="tabs" role="tablist">${a.map((x,i)=>`<button role="tab" aria-selected="${!i}" data-tab="${i}">${x[0]}</button>`).join("")}<span class="thumb"></span></div>`+a.map((x,i)=>`<div role="tabpanel" data-pane="${i}" ${i?"hidden":""}>${x[1]}</div>`).join("");
@@ -298,18 +301,22 @@ function stagger(root){root.querySelectorAll(".c,.rows li").forEach((e,i)=>{e.cl
  e.addEventListener("animationend",ev=>{if(ev.target===e)e.classList.remove("in")},{once:true})})}
 function chars(t){let i=0;return t.split(" ").map(w=>`<span>${[...w].map(c=>`<span style="animation-delay:${i++*18}ms">${c}</span>`).join("")}</span>`).join(" ")}
 
-function render(k){const [title,sub,body]=PAGES[k],m=$("#main");
- const grp=NAV.find(x=>x[1].some(p=>p[0]==k)),name=grp[1].find(p=>p[0]==k)[1],home=k=="home",h=$("#hero");
- document.title=(home?"":name+" | ")+"BD Designs Private Limited";
- $("#frame").classList.toggle("small",!home);
- h.innerHTML=`<div class="badge">Karnaphuli EPZ · Chattogram · Bangladesh</div><h1 aria-label="${title}"><span aria-hidden="true">${chars(title)}</span></h1><p class="sub">${sub}</p>${home?'<a class="cta" href="#products">View products<i>&#8599;</i></a>':""}`;
- m.innerHTML=(home?`<div class="head"><h2>Capacity at a glance</h2><div class="seg" role="tablist" aria-label="Figures for"><span class="thumb"></span><button role="tab" aria-selected="true" data-set="unit">BD Designs</button><button role="tab" aria-selected="false" data-set="group">Whole group</button></div></div>`:"")+body()+(["home","facilities"].includes(k)?`<p class="eyebrow">Capacity figures: Indian Designs Company Profile, 2024.</p>`:"");
- m.classList.remove("out");h.classList.remove("out");scrollTo(0,0);stagger(m);m.querySelectorAll("[data-n]").forEach(count);m.querySelectorAll("[role=tablist]").forEach(thumb);
+const ORDER=NAV.flatMap(x=>x[1].map(p=>p[0]));
+function render(){const [title,sub]=PAGES.home,m=$("#main");
+ $("#hero").innerHTML=`<div class="badge">Karnaphuli EPZ · Chattogram · Bangladesh</div><h1 aria-label="${title}"><span aria-hidden="true">${chars(title)}</span></h1><p class="sub">${sub}</p><a class="cta" href="#products">View products<i>&#8599;</i></a>`;
+ m.innerHTML=ORDER.filter(k=>PAGES[k]).map(k=>{const [t,d,body]=PAGES[k];return `<section class="page" id="s-${k}" data-k="${k}">`+(k=="home"?`<div class="head"><h2>Capacity at a glance</h2><div class="seg" role="tablist" aria-label="Figures for"><span class="thumb"></span><button role="tab" aria-selected="true" data-set="unit">BD Designs</button><button role="tab" aria-selected="false" data-set="group">Whole group</button></div></div>`:`<div class="head"><div><h2>${t}</h2><p>${d}</p></div></div>`)+body()+(["home","facilities"].includes(k)?`<p class="eyebrow">Capacity figures: Indian Designs Company Profile, 2024.</p>`:"")+`</section>`}).join("");
+ stagger(m);m.querySelectorAll("[data-n]").forEach(count);m.querySelectorAll("[role=tablist]").forEach(thumb);
  $("#f")?.addEventListener("submit",e=>{e.preventDefault();const d=new FormData(e.target);location.href=`mailto:${MAIL}?subject=${encodeURIComponent("Enquiry from "+d.get("n"))}&body=${encodeURIComponent(d.get("m")+"\n\n"+d.get("e"))}`})}
+function mark(k){$$("#nav a").forEach(a=>{const on=a.hash=="#"+k;a.classList.toggle("on",on);on?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current")});blob($("#nav a.on"),false);pill();at=k}
 function route(){let k=location.hash.slice(1)||"home";if(k=="csr")k="welfare";if(!PAGES[k])k="home";
- $$("#nav a").forEach(a=>{const on=a.hash=="#"+k;a.classList.toggle("on",on);on?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current")});
- blob($("#nav a.on"),true);pill(at===null);menu(false);clearTimeout(timer);
- if(at===null||still.matches)render(k);else{$("#main").classList.add("out");$("#hero").classList.add("out");timer=setTimeout(render,210,k)}at=k}
+ const first=at===null;if(first)render();mark(k);menu(false);
+ if(k=="home")scrollTo({top:0,behavior:first||still.matches?"auto":"smooth"});else $("#s-"+k)?.scrollIntoView({behavior:first||still.matches?"auto":"smooth"})}
+/* menu and highlight follow the scroll position */
+addEventListener("scroll",()=>{let k="home";$$("#main .page").forEach(p=>{if(p.getBoundingClientRect().top<innerHeight*.35)k=p.dataset.k});
+ $("#fab").hidden=scrollY<600;if(k!=at){history.replaceState(null,"",k=="home"?location.pathname+location.search:"#"+k);mark(k)}},{passive:true});
+document.body.insertAdjacentHTML("beforeend",'<button type="button" id="fab" class="btn" hidden>Menu</button>');
+$("#fab").onclick=()=>{menu(true);blob($("#nav a.on"),true)};
+document.addEventListener("click",e=>{const a=e.target.closest('a[href^="#"]');if(a&&a.hash==location.hash&&PAGES[a.hash.slice(1)]){e.preventDefault();route()}});
 function menu(o){document.body.classList.toggle("open",o);$("#menu").setAttribute("aria-expanded",o)}
 $("#menu").onclick=()=>{menu(true);blob($("#nav a.on"),true)};$("#dim").onclick=()=>menu(false);
 addEventListener("keydown",e=>{if(e.key=="Escape")menu(false)});
@@ -317,7 +324,7 @@ $(".skip").onclick=e=>{e.preventDefault();$("#main").focus()};
 $("#main").addEventListener("click",e=>{const b=e.target.closest("[role=tab]");if(!b)return;const list=b.parentElement;
  list.querySelectorAll("[role=tab]").forEach(x=>x.setAttribute("aria-selected",x==b));thumb(list);
  if(b.dataset.set){const s=$("#stats");s.innerHTML=statRow(b.dataset.set);stagger(s);s.querySelectorAll("[data-n]").forEach(count)}
- else{$$("[data-pane]").forEach(p=>p.hidden=p.dataset.pane!=b.dataset.tab);const p=$(`[data-pane="${b.dataset.tab}"]`);stagger(p);p.querySelectorAll("[data-n]").forEach(count)}});
+ else{const sec=b.closest("section");sec.querySelectorAll("[data-pane]").forEach(p=>p.hidden=p.dataset.pane!=b.dataset.tab);const p=sec.querySelector(`[data-pane="${b.dataset.tab}"]`);stagger(p);p.querySelectorAll("[data-n]").forEach(count)}});
 $("#q").oninput=e=>{const q=e.target.value.trim().toLowerCase();$$("#nav a").forEach(a=>a.style.display=a.textContent.toLowerCase().includes(q)?"":"none");$$("#nav .grp").forEach(g=>g.style.display=q?"none":"");
  const a=$("#nav a.on");a.style.display=="none"?$("#blob").style.height=0:blob(a,true)};
 $("#q").onkeydown=e=>{if(e.key!="Enter")return;const a=$$("#nav a").find(a=>a.style.display!="none");if(a){location.hash=a.hash;e.target.value="";e.target.oninput(e)}};
