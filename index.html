@@ -331,7 +331,7 @@ let cur=0,hold=0;
 const arches=[-3,-2,-1,0,1,2,3].map(slot=>{const el=document.createElement("button");el.type="button";el.className="arch";$("#arches").appendChild(el);const a={el,slot};
  el.onclick=e=>{choose(mod(cur+a.slot,5),a.slot);ripple(e)};return a});
 function fill(a){const i=mod(cur+a.slot,5),o=LOOKS[i];a.el.setAttribute("aria-label",o.name);
- a.el.innerHTML=`<span class="ai" style="--d:${Math.abs(a.slot)};${a.filled?"animation:none":""}"><span class="ph">${pic(PHOTO[o.name+(o.name=="Fleece"?"":"s")],o.name,"25vw")}</span>${pic(o.img.match(/photo-([^?]+)/)[1],"","(max-width:860px) 40vw, 22vw")}<b>${o.name}</b></span>`;a.filled=true}
+ a.el.innerHTML=`<span class="ai" style="--d:${Math.abs(a.slot)};${a.filled?"animation:none":""}"><span class="ph">${pic(PHOTO[o.name+(o.name=="Fleece"?"":"s")],o.name,"25vw")}</span>${pic(o.img.match(/photo-([^?]+)/)[1],"","(max-width:860px) 40vw, 22vw")}</span>`;a.filled=true}
 function place(a,jump){const d=Math.abs(a.slot);if(jump)a.el.style.transition="none";a.el.style.setProperty("--s",a.slot);a.el.style.setProperty("--h",[100,82,65,50][d]);a.el.style.opacity=d>=3?0:1;a.el.tabIndex=d>=3?-1:0;a.el.style.pointerEvents=d>=3?"none":"";if(jump){a.el.offsetWidth;a.el.style.transition=""}}
 function paint(){const o=LOOKS[cur],r=document.documentElement.style;["t","bg","mint","mint2"].forEach(k=>r.setProperty("--"+k,o[k]));
  }
