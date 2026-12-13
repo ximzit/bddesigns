@@ -145,6 +145,10 @@ footer{background:var(--t);color:#fff;border-radius:22px;padding:22px;margin-top
 .ai .ph svg{position:static;transform:none;width:64%;height:auto;aspect-ratio:1;fill:var(--g);filter:drop-shadow(0 12px 14px #0003)}
 .ph path+path{fill:none;stroke:#fff7;stroke-dasharray:2 2}
 .ai:not(:has(img)) b{opacity:1}
+.ph{padding:0;background:linear-gradient(170deg,#f7f6f2,#dfe2de)}
+.ph img{z-index:0}.ai>img{z-index:1}.ai b{z-index:2}
+.garm .art{position:relative;padding:0;overflow:hidden;aspect-ratio:4/5;border-radius:999px 999px 14px 14px}.garm.s6 .art{aspect-ratio:5/4;border-radius:220px 220px 14px 14px}
+.garm .art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:scale .8s var(--e)}.garm:hover .art img{scale:1.08}
 </style></head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -163,7 +167,7 @@ footer{background:var(--t);color:#fff;border-radius:22px;padding:22px;margin-top
   
  </div>
  <main id="main" tabindex="-1"></main>
- <footer><span>© <span id="yr"></span> BD Designs Private Limited. A member of the Indian Designs group. Model photos: Unsplash. Videos: Pexels.</span><span>Plot 48-49, Sector 3, Karnaphuli EPZ, Chattogram</span></footer>
+ <footer><span>© <span id="yr"></span> BD Designs Private Limited. A member of the Indian Designs group. Photos: Unsplash. Videos: Pexels.</span><span>Plot 48-49, Sector 3, Karnaphuli EPZ, Chattogram</span></footer>
 </div>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -182,7 +186,10 @@ const tabs=(a)=>`<div class="tabs" role="tablist">${a.map((x,i)=>`<button role="
 const GR="Indian Designs group";
 
 const SH=d=>`<svg viewBox="0 0 100 100" aria-hidden="true"><path d="${d}"/><path d="${d}" transform="translate(50 50) scale(.86) translate(-50 -50)"/></svg>`;
-const PRODUCTS=[["Shirts","Woven shirts","M34 10 8 24l8 18 10-5v51h48V37l10 5 8-18-26-14-16 12z"],["Pants","Woven trousers and bottoms","M28 8h44l8 84H56L50 40l-6 52H20z"],["Jackets","Outerwear","M34 10 12 22 6 80h16l4-34v46h48V46l4 34h16l-6-58-22-12-16 14z"],["T-Shirts","Knit tops","M30 14 8 28l8 16 12-6v48h44V38l12 6 8-16-22-14c-4 12-36 12-40 0z"],["Fleece","Fleece garments","M30 12 8 28l6 40 14-4v24h44V64l14 4 6-40-22-16c-4 11-36 11-40 0z"]];
+const pic=(id,alt,sizes)=>{const u=w=>`https://images.unsplash.com/photo-${id}?fm=jpg&q=85&auto=format&fit=max&w=${w}`;
+ return `<img src="${u(1200)}" srcset="${[800,1600,2400,3840].map(w=>u(w)+" "+w+"w").join(",")}" sizes="${sizes}" alt="${alt}" decoding="async">`};
+const PHOTO={Shirts:"1745284505024-1ac4453a67b2",Pants:"1746824245653-1bb1575b4689",Jackets:"1772985451338-6bbc32aeedf1","T-Shirts":"1778671394516-8270eac13c42",Fleece:"1499971442178-8c10fdf5f6ac"};
+const PRODUCTS=[["Shirts","Woven shirts"],["Pants","Woven trousers and bottoms"],["Jackets","Outerwear"],["T-Shirts","Knit tops"],["Fleece","Fleece garments"]];
 
 const STATS={unit:[["flow","Sewing machines",1600,"at BD Designs"],["users","Professionals",3000,"at BD Designs"],["shirt","Pieces per month",700000,"production capacity"],["factory","Production unit",1,"Karnaphuli EPZ"]],
  group:[["flow","Sewing machines",8000,"or more, group-wide"],["users","Employees",15000,"or more, group-wide"],["shirt","Pieces per month",3500000,"group capacity"],["factory","Factories",14,"India and Bangladesh"]]};
@@ -216,7 +223,7 @@ people:["Our People","Leadership and workforce.",()=>
  g(card("Our team","About 3,000 professionals work at BD Designs, according to the group's 2024 profile.","s12 mint"))],
 
 products:["Products","Apparel for export markets.",()=>
- g(PRODUCTS.map((p,i)=>`<article class="c lift garm ${i<2?"s6":""}"><div class="art">${SH(p[2])}</div><h3>${p[0]}</h3><p>${p[1]}</p></article>`).join("")+card("Have a style in mind?",`Send us your tech pack and quantity. <a class="u" href="#contact">Start an enquiry</a>.`,"s12 dark"))+
+ g(PRODUCTS.map((p,i)=>`<article class="c lift garm ${i<2?"s6":""}"><div class="art">${pic(PHOTO[p[0]],p[0],"(max-width:860px) 100vw, 45vw")}</div><h3>${p[0]}</h3><p>${p[1]}</p></article>`).join("")+card("Have a style in mind?",`Send us your tech pack and quantity. <a class="u" href="#contact">Start an enquiry</a>.`,"s12 dark"))+
  g(card("Wider group range","Indian Designs also produces dresses, denim, loungewear, home furnishing, scarves and bags.","s12",GR))],
 
 manufacturing:["Manufacturing","From approved sample to export carton.",()=>g(film("line","The sewing floor","Line production in a cut-to-pack operation.","s6")+film("emb","Embroidery","Multi-head embroidery across the group.","s6"))+tabs([
@@ -324,7 +331,7 @@ let cur=0,hold=0;
 const arches=[-3,-2,-1,0,1,2,3].map(slot=>{const el=document.createElement("button");el.type="button";el.className="arch";$("#arches").appendChild(el);const a={el,slot};
  el.onclick=e=>{choose(mod(cur+a.slot,5),a.slot);ripple(e)};return a});
 function fill(a){const i=mod(cur+a.slot,5),o=LOOKS[i];a.el.setAttribute("aria-label",o.name);
- a.el.innerHTML=`<span class="ai" style="--d:${Math.abs(a.slot)};${a.filled?"animation:none":""}"><span class="ph" style="--g:${o.t}">${SH(PRODUCTS.find(p=>p[0].replace(/s$/,"")==o.name)[2])}</span><img src="${o.img}" alt="" onerror="this.remove()"><b>${o.name}</b></span>`;a.filled=true}
+ a.el.innerHTML=`<span class="ai" style="--d:${Math.abs(a.slot)};${a.filled?"animation:none":""}"><span class="ph">${pic(PHOTO[o.name+(o.name=="Fleece"?"":"s")],o.name,"25vw")}</span>${pic(o.img.match(/photo-([^?]+)/)[1],"","(max-width:860px) 40vw, 22vw")}<b>${o.name}</b></span>`;a.filled=true}
 function place(a,jump){const d=Math.abs(a.slot);if(jump)a.el.style.transition="none";a.el.style.setProperty("--s",a.slot);a.el.style.setProperty("--h",[100,82,65,50][d]);a.el.style.opacity=d>=3?0:1;a.el.tabIndex=d>=3?-1:0;a.el.style.pointerEvents=d>=3?"none":"";if(jump){a.el.offsetWidth;a.el.style.transition=""}}
 function paint(){const o=LOOKS[cur],r=document.documentElement.style;["t","bg","mint","mint2"].forEach(k=>r.setProperty("--"+k,o[k]));
  }
@@ -333,6 +340,7 @@ function move(step){arches.forEach(a=>{let n=a.slot-step;const jump=n<-3||n>3;a.
 function turn(i,step){cur=i;move(step);paint()}
 function choose(i,step){hold=Date.now()+7000;if(step===undefined){step=mod(i-cur,5);if(step>2)step-=5}turn(i,step)}
 function ripple(e){if(!e.clientX)return;const f=$("#frame"),r=f.getBoundingClientRect(),d=document.createElement("span");d.className="ripple";d.style.left=e.clientX-r.left+"px";d.style.top=e.clientY-r.top+"px";f.appendChild(d);setTimeout(()=>d.remove(),900)}
+addEventListener("error",e=>{if(e.target.tagName=="IMG")e.target.remove()},true);
 document.body.insertAdjacentHTML("afterbegin",'<svg width="0" height="0" style="position:absolute"><defs><linearGradient id="fs" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".14"/><stop offset=".5" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".25"/></linearGradient></defs></svg>');
 arches.forEach(a=>{fill(a);place(a,true)});paint();
 let hover=false;$("#arches").onpointerenter=e=>hover=e.pointerType=="mouse";$("#arches").onpointerleave=()=>hover=false;
