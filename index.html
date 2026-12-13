@@ -141,6 +141,10 @@ footer{background:var(--t);color:#fff;border-radius:22px;padding:22px;margin-top
 @keyframes slide{to{translate:-50% 0}}
 .logos{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px;margin-bottom:12px}.logos .c{display:grid;place-items:center;text-align:center;min-height:96px;font-weight:700;font-size:1.05rem}
 @media(max-width:860px){.arches{--hh:310px}.film.s6{grid-column:span 12}}
+.ph{position:absolute;inset:0;display:flex;justify-content:center;padding-top:24%;background:linear-gradient(170deg,#f7f6f2,#dfe2de)}
+.ai .ph svg{position:static;transform:none;width:64%;height:auto;aspect-ratio:1;fill:var(--g);filter:drop-shadow(0 12px 14px #0003)}
+.ph path+path{fill:none;stroke:#fff7;stroke-dasharray:2 2}
+.ai:not(:has(img)) b{opacity:1}
 </style></head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -178,7 +182,7 @@ const tabs=(a)=>`<div class="tabs" role="tablist">${a.map((x,i)=>`<button role="
 const GR="Indian Designs group";
 
 const SH=d=>`<svg viewBox="0 0 100 100" aria-hidden="true"><path d="${d}"/><path d="${d}" transform="translate(50 50) scale(.86) translate(-50 -50)"/></svg>`;
-const PRODUCTS=[["Shirts","Woven shirts","M34 10 8 24l8 18 10-5v51h48V37l10 5 8-18-26-14-16 12z"],["Pants","Woven trousers and bottoms","M28 8h44l8 84H56L50 40l-6 52H20z"],["Jackets","Outerwear","M32 12 8 26l6 52h16V42h40v36h16l6-52-24-14-18 8z"],["T-Shirts","Knit tops","M30 14 8 28l8 16 12-6v48h44V38l12 6 8-16-22-14c-4 12-36 12-40 0z"],["Fleece","Fleece garments","M30 12 8 28l6 40 14-4v24h44V64l14 4 6-40-22-16c-4 11-36 11-40 0z"]];
+const PRODUCTS=[["Shirts","Woven shirts","M34 10 8 24l8 18 10-5v51h48V37l10 5 8-18-26-14-16 12z"],["Pants","Woven trousers and bottoms","M28 8h44l8 84H56L50 40l-6 52H20z"],["Jackets","Outerwear","M34 10 12 22 6 80h16l4-34v46h48V46l4 34h16l-6-58-22-12-16 14z"],["T-Shirts","Knit tops","M30 14 8 28l8 16 12-6v48h44V38l12 6 8-16-22-14c-4 12-36 12-40 0z"],["Fleece","Fleece garments","M30 12 8 28l6 40 14-4v24h44V64l14 4 6-40-22-16c-4 11-36 11-40 0z"]];
 
 const STATS={unit:[["flow","Sewing machines",1600,"at BD Designs"],["users","Professionals",3000,"at BD Designs"],["shirt","Pieces per month",700000,"production capacity"],["factory","Production unit",1,"Karnaphuli EPZ"]],
  group:[["flow","Sewing machines",8000,"or more, group-wide"],["users","Employees",15000,"or more, group-wide"],["shirt","Pieces per month",3500000,"group capacity"],["factory","Factories",14,"India and Bangladesh"]]};
@@ -315,25 +319,12 @@ const LOOKS=[
  {name:"Shirt",img:"https://images.unsplash.com/photo-1623975561175-6240c8a4ac39?fm=jpg&q=85&w=900&auto=format&fit=crop",t:"#4f6d89",bg:"#e8edf2",mint:"#bcd2e6",mint2:"#dae7f2",skin:"#d9a888",hair:"#2a1d16",top:"#5b80a3",low:"#2c3440"},
  {name:"T-Shirt",img:"https://images.unsplash.com/photo-1503341504253-dff4815485f1?fm=jpg&q=85&w=900&auto=format&fit=crop",t:"#3f7747",bg:"#e9f0e8",mint:"#b7e0bd",mint2:"#d8efdb",skin:"#a8714f",hair:"#111",top:"#4c8c55",low:"#2b2f2c"},
  {name:"Fleece",img:"https://images.unsplash.com/photo-1580079906050-84bb132e4c4f?fm=jpg&q=85&w=900&auto=format&fit=crop",t:"#87493f",bg:"#f2eae7",mint:"#e8c3ba",mint2:"#f3ddd7",skin:"#6f4630",hair:"#101010",top:"#9b5648",low:"#3a2f2c"}];
-function figure(o){const sh=(d,c)=>`<path d="${d}" fill="${c}"/><path d="${d}" fill="url(#fs)"/>`,n=o.name,short=n=="T-Shirt";
- const L=n=="Jacket"?182:n=="Pant"?146:156,arm="M30 64L16 72L10 152L26 154L34 90Z",arm2="M90 64L104 72L110 152L94 154L86 90Z";
- const sl=short?"M30 64L16 72L13 108L30 112L34 90Z":arm,sl2=short?"M90 64L104 72L107 108L90 112L86 90Z":arm2;
- let s=`<svg viewBox="0 0 120 270" aria-hidden="true">`+sh("M37 140L59 140L57 260L40 260Z",o.low)+sh("M61 140L83 140L80 260L63 260Z",o.low)+`<ellipse cx="47" cy="264" rx="11" ry="5" fill="#222"/><ellipse cx="73" cy="264" rx="11" ry="5" fill="#222"/>`;
- s+=sh(arm,o.skin)+sh(arm2,o.skin)+`<ellipse cx="17" cy="158" rx="6" ry="8" fill="${o.skin}"/><ellipse cx="103" cy="158" rx="6" ry="8" fill="${o.skin}"/>`;
- s+=sh(`M29 64Q60 55 91 64L93 ${L}Q60 ${L+4} 27 ${L}Z`,o.top)+sh(sl,o.top)+sh(sl2,o.top);
- s+=sh("M53 42H67V66Q60 72 53 66Z",o.skin)+`<path d="M53 56Q60 62 67 56V66Q60 72 53 66Z" fill="#0003"/>`;
- if(n=="Shirt")s+=`<path d="M52 62L60 74L68 62L72 68L63 80L60 74L57 80L48 68Z" fill="#fff9"/><path d="M60 76V${L}" stroke="#fff8"/>`+[88,104,120,136].map(y=>`<circle cx="60" cy="${y}" r="1.5" fill="#fff"/>`).join("");
- if(n=="Jacket")s+=`<path d="M60 66L47 112L60 ${L}L73 112Z" fill="#e9e6de"/><path d="M49 62L47 112L60 ${L}M71 62L73 112L60 ${L}" fill="none" stroke="#0007" stroke-width="2"/>`;
- if(n=="Fleece")s+=`<path d="M40 62Q60 84 80 62Q78 50 60 52Q42 50 40 62Z" fill="#0003"/><path d="M60 74V${L}" stroke="#fff9" stroke-width="1.6"/><rect x="38" y="${L-22}" width="44" height="15" rx="6" fill="#0002"/>`;
- if(n=="Pant")s+=`<rect x="36" y="140" width="48" height="8" fill="#3b2f22"/><path d="M48 156L47 252M73 156L71 252" stroke="#fff6"/>`;
- s+=`<ellipse cx="46.5" cy="35" rx="2.4" ry="4" fill="${o.skin}"/><ellipse cx="73.5" cy="35" rx="2.4" ry="4" fill="${o.skin}"/>`+sh("M46 33Q46 16 60 16Q74 16 74 33Q74 52 60 54Q46 52 46 33Z",o.skin)+sh("M45.5 30Q44 12 60 12Q76 12 74.5 30Q71 21 60 21Q49 21 45.5 30Z",o.hair);
- return s+"</svg>"}
 const mod=(n,m)=>((n%m)+m)%m;
 let cur=0,hold=0;
 const arches=[-3,-2,-1,0,1,2,3].map(slot=>{const el=document.createElement("button");el.type="button";el.className="arch";$("#arches").appendChild(el);const a={el,slot};
  el.onclick=e=>{choose(mod(cur+a.slot,5),a.slot);ripple(e)};return a});
 function fill(a){const i=mod(cur+a.slot,5),o=LOOKS[i];a.el.setAttribute("aria-label",o.name);
- a.el.innerHTML=`<span class="ai" style="--d:${Math.abs(a.slot)};${a.filled?"animation:none":""}">${figure(o)}<img src="${o.img}" alt="" onerror="this.remove()"><b>${o.name}</b></span>`;a.filled=true}
+ a.el.innerHTML=`<span class="ai" style="--d:${Math.abs(a.slot)};${a.filled?"animation:none":""}"><span class="ph" style="--g:${o.t}">${SH(PRODUCTS.find(p=>p[0].replace(/s$/,"")==o.name)[2])}</span><img src="${o.img}" alt="" onerror="this.remove()"><b>${o.name}</b></span>`;a.filled=true}
 function place(a,jump){const d=Math.abs(a.slot);if(jump)a.el.style.transition="none";a.el.style.setProperty("--s",a.slot);a.el.style.setProperty("--h",[100,82,65,50][d]);a.el.style.opacity=d>=3?0:1;a.el.tabIndex=d>=3?-1:0;a.el.style.pointerEvents=d>=3?"none":"";if(jump){a.el.offsetWidth;a.el.style.transition=""}}
 function paint(){const o=LOOKS[cur],r=document.documentElement.style;["t","bg","mint","mint2"].forEach(k=>r.setProperty("--"+k,o[k]));
  }
