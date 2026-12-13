@@ -4,7 +4,10 @@ Static website for BD Designs Private Limited (Karnaphuli EPZ, Chattogram).
 
 ## Files
 - `index.html` - the whole website (single page)
-- `favicon.svg`, `favicon.ico`, `favicon-192.png`, `apple-touch-icon.png` - browser tab / home-screen icons
+- `favicon.svg`, `favicon.ico` - browser tab icon (sharp at any size)
+- `apple-touch-icon.png` - iPhone / iPad home-screen icon
+- `icon-192.png`, `icon-512.png`, `icon-maskable-512.png`, `site.webmanifest` - Android / "Add to Home screen" icons
+- `og-image.png` - preview image shown when the link is shared (WhatsApp, Facebook, Telegram)
 - `.nojekyll` - tells GitHub Pages to serve the files as they are
 
 ## Publish with GitHub Pages
